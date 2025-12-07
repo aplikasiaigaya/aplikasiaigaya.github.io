@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Gaya Belajar AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex flex-col min-h-screen justify-between">
+    <div class="flex-grow flex flex-col items-center justify-center w-full">
+        <!-- Login Section Wrapper -->
+        <div class="p-4 w-full login-wrapper">
+            <div class="w-full max-w-xl mx-auto flex flex-col bg-white rounded-2xl shadow-2xl overflow-hidden login-section">
+                <!-- Kolom Kiri: Form Login -->
+                <div class="w-full p-8 lg:p-12 flex flex-col justify-center flex-grow overflow-y-auto min-h-0">
+                    <div class="w-full max-w-md">
+                        <div class="flex justify-center mb-6">
+                            <div class="robot-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                                    <circle cx="12" cy="5" r="2"></circle>
+                                    <circle cx="6" cy="5" r="2"></circle>
+                                    <circle cx="18" cy="5" r="2"></circle>
+                                    <circle cx="9" cy="16" r="1"></circle>
+                                    <circle cx="15" cy="16" r="1"></circle>
+                                    <path d="M8 11v1"></path>
+                                    <path d="M16 11v1"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <h1 class="text-3xl font-bold text-gray-800 text-center mb-0">APLIKASI AI GAYA BELAJAR</h1>
+                        <p class="text-lg text-gray-600 text-center mb-0">Belajar Bersama Sesuai Gaya Belajar</p>
+                        <p class="text-sm text-indigo-500 italic text-center mb-8">Didukung oleh TEGAS OPTIMAL AI</p>
+                        
+                        <form id="loginForm" class="space-y-4">
+                            <div>
+                                <label for="username" class="block text-left text-sm font-medium text-gray-700 mb-1">Username</label>
+                                <input type="text" id="username" placeholder="Contoh: Fudak Winduko" 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 input-field transition">
+                            </div>
+                            
+                            <div>
+                                <label for="kelas" class="block text-left text-sm font-medium text-gray-700 mb-1">Kelas</label>
+                                <input type="text" id="kelas" placeholder="Contoh: 4" 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 input-field transition">
+                            </div>
+                            
+                            <div>
+                                <label for="sekolah" class="block text-left text-sm font-medium text-gray-700 mb-1">Sekolah</label>
+                                <input type="text" id="sekolah" placeholder="Contoh: SDN Ngadirejo 03" 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 input-field transition">
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition duration-300 btn-login">
+                                Masuk
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="text-center text-gray-500 text-xs italic mt-4">
+                    Copyright © 2024 Aplikasi Gaya Belajar AI<br/>By Fudak Winduko
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section Wrapper -->
+        <div class="hidden p-4 w-full dashboard-wrapper">
+            <!-- New: User Info and Logout Section - Moved Here -->
+            <div class="w-full max-w-2xl mx-auto mb-6 p-4 rounded-xl shadow-lg flex justify-between items-start user-info-header">
+                <!-- Left side: Avatar, Username, Class, Shop -->
+                <div class="flex items-center gap-x-2">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3061/3061341.png" alt="Avatar" class="h-24 w-24" id="userAvatarDisplayDashboard"> <!-- UPDATED: Avatar Image with ID and square shape -->
+                    <div class="flex flex-col gap-y-1 w-full">
+                        <!-- Username -->
+                        <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm">Username: <span class="logged-in-username-display"></span></div>
+                        <!-- Class and Shop on the same line -->
+                        <div class="flex justify-between items-center w-full gap-x-2">
+                            <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm flex-grow">Kelas: <span class="logged-in-kelas-display"></span></div>
+                            <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm flex-grow"><a href="#" id="shopLink" class="text-white hover:underline">Toko</a></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right side: Logout, Score -->
+                <div class="flex flex-col items-end gap-y-2 w-full max-w-fit">
+                    <button class="logout-btn px-5 py-2 bg-red-500 text-white font-bold rounded-lg shadow-md w-full">Logout</button>
+                    <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm w-full text-right">Skor: <span id="userScoreDisplay">0</span></div>
+                </div>
+            </div>
+
+            <div class="w-full max-w-2xl mx-auto p-8 space-y-6 bg-white rounded-xl shadow-lg dashboard-section flex flex-col">
+                <div class="flex-grow overflow-y-auto min-h-0">
+                    <h1 class="text-3xl font-bold text-gray-800">Halo, <span id="dashboardUserNameDisplay" class="text-indigo-600"></span>!</h1>
+                    <p class="text-gray-600">Siap untuk belajar apa hari ini? Isi detail di bawah ini dan biarkan AI membantu Anda.</p>
+                    
+                    <form id="dashboardForm" class="space-y-6 flex-grow">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 dashboard-form-grid">
+                            <div>
+                                <label for="matpel" class="text-sm font-medium text-gray-700">Mata Pelajaran</label>
+                                <input id="matpel" type="text" placeholder="Contoh: IPA" required class="w-full px-4 py-3 mt-1 text-gray-700 bg-gray-100 border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:bg-white focus:outline-none transition" />
+                            </div>
+                            <div>
+                                <label for="bab" class="text-sm font-medium text-gray-700">Bab</label>
+                                <input id="bab" type="text" placeholder="Contoh: Rantai Makanan" required class="w-full px-4 py-3 mt-1 text-gray-700 bg-gray-100 border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:bg-white focus:outline-none transition" />
+                            </div>
+                            <div>
+                                <label for="subBab" class="text-sm font-medium text-gray-700">Sub-bab</label>
+                                <input id="subBab" type="text" placeholder="Contoh: Pengertian Produsen" required class="w-full px-4 py-3 mt-1 text-gray-700 bg-gray-100 border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:bg-white focus:outline-none transition" />
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full flex justify-center items-center px-4 py-4 font-bold text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg hover:from-purple-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.293 2.293a1 1 0 010 1.414L10 15l-4 4m14-14l-2.293 2.293a1 1 0 000 1.414L14 15l4 4M21 5h-4M19 3v4" />
+                            </svg>
+                            Cari Materi dengan AI
+                        </button>
+                    </form>
+                </div>
+                <div class="text-center text-gray-500 text-xs italic mt-4">
+                    Copyright © 2024 Aplikasi Gaya Belajar AI<br/>By Windu
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section Wrapper -->
+        <div class="hidden p-4 w-full results-wrapper">
+            <!-- User Info and Logout Section - Duplicated for Results Page -->
+            <div class="w-full max-w-4xl mx-auto mb-6 p-4 rounded-xl shadow-lg flex justify-between items-start user-info-header">
+                <!-- Left side: Avatar, Username, Class, Shop -->
+                <div class="flex items-center gap-x-2">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3061/3061341.png" alt="Avatar" class="h-24 w-24" id="userAvatarDisplayResults"> <!-- UPDATED: Avatar Image with ID and square shape -->
+                    <div class="flex flex-col gap-y-1 w-full">
+                        <!-- Username -->
+                        <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm">Username: <span class="logged-in-username-display"></span></div>
+                        <!-- Class and Shop on the same line -->
+                        <div class="flex justify-between items-center w-full gap-x-2">
+                            <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm flex-grow">Kelas: <span class="logged-in-kelas-display"></span></div>
+                            <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm flex-grow"><a href="#" id="shopLinkResults" class="text-white hover:underline">Toko</a></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right side: Logout, Score -->
+                <div class="flex flex-col items-end gap-y-2 w-full max-w-fit">
+                    <button class="logout-btn px-5 py-2 bg-red-500 text-white font-bold rounded-lg shadow-md w-full">Logout</button>
+                    <div class="font-semibold text-white px-5 py-2 rounded-lg bg-indigo-600 user-info-pill text-sm w-full text-right">Skor: <span id="userScoreDisplayResults">0</span></div>
+                </div>
+            </div>
+            <div class="w-full max-w-4xl mx-auto p-4 md:p-8 bg-white rounded-xl shadow-lg results-section flex flex-col">
+                <button id="backToDashboardBtn" class="mb-6 text-blue-600 hover:text-blue-800 font-medium flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
+                    Kembali & Cari Topik Lain
+                </button>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Hasil Pencarian untuk:</h2>
+                <p class="text-md md:text-lg text-blue-700 font-semibold mb-6"><span id="resultsMatpel"></span> - <span id="resultsBab"></span> - <span id="resultsSubBab"></span></p>
+                
+                <div class="border-b border-gray-200">
+                    <nav class="-mb-px flex space-x-4 md:space-x-8" aria-label="Tabs">
+                        <button id="auditoryTab" class="py-4 px-1 border-b-2 font-medium text-sm md:text-base transition border-blue-500 text-blue-600">Auditori</button>
+                        <button id="visualTab" class="py-4 px-1 border-b-2 font-medium text-sm md:text-base transition border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Visual</button>
+                        <button id="kinestheticTab" class="py-4 px-1 border-b-2 font-medium text-sm md:text-base transition border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Kinestetik</button>
+                        <button id="gameAsikTab" class="py-4 px-1 border-b-2 font-medium text-sm md:text-base transition border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Game Asik</button>
+                        <button id="kugapaiCitaMadiunTab" class="py-4 px-1 border-b-2 font-medium text-sm md:text-base transition border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Kugapai Cita Madiun</button>
+                    </nav>
+                </div>
+                
+                <div class="mt-1 flex-grow overflow-y-auto min-h-0" id="contentArea">
+                    <!-- Loading Spinner (initially hidden) -->
+                    <div class="flex flex-col items-center justify-center p-8 text-center hidden" id="loadingSpinner">
+                        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
+                        <h3 class="text-lg font-semibold text-gray-700">AI sedang bekerja...</h3>
+                        <p class="text-gray-500">Mencari materi terbaik untuk Anda.</p>
+                    </div>
+
+                    <!-- Content will be loaded here based on active tab -->
+                    <div id="auditoryContent" class="p-6 bg-gray-50 rounded-b-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Rangkuman Auditori</h3>
+                        <p class="text-sm text-gray-500 mb-4">Materi ini dirancang agar mudah dibaca dan dipahami, cocok untuk dibacakan atau didengarkan.</p>
+                        <div class="prose max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap" id="auditorySummary">Tidak ada hasil rangkuman.</div>
+                    </div>
+
+                    <div id="visualContent" class="p-6 bg-gray-50 rounded-b-lg text-center hidden">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Pembelajaran Visual (Video YouTube)</h3>
+                        <p class="text-gray-600 mb-6">Berikut adalah video pembelajaran yang relevan dengan pencarian Anda:</p>
+                        <div id="youtubeResultsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
+                        <p id="youtubeError" class="text-red-500 mt-4 hidden">Maaf, terjadi kesalahan saat memuat video YouTube atau tidak ada video yang ditemukan.</p>
+                    </div>
+
+                    <div id="kinestheticContent" class="p-6 bg-gray-50 rounded-b-lg text-center hidden">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Pembelajaran Kinestetik (Game Interaktif)</h3>
+                        <p class="text-gray-600 mb-6">Pilih kategori atau jelajahi semua game interaktif di bawah ini:</p>
+                        
+                        <div class="filter-btns flex flex-wrap justify-center mb-6">
+                            <!-- Filter buttons will be loaded here by JavaScript -->
+                        </div>
+
+                        <!-- New Google Search Section -->
+                        <div class="mt-8">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Cari Game Lain di Google</h4>
+                            <div class="flex flex-col md:flex-row gap-2 justify-center">
+                                <input type="text" id="googleSearchInput" placeholder="e.g., game IPA Kelas 5 wordwall" class="flex-grow px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+                                <button id="googleSearchBtn" class="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition">Cari di Google</button>
+                            </div>
+                        </div>
+
+                        <div class="game-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="gameContainer">
+                            <!-- Game cards will be loaded here by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div id="gameAsikContent" class="p-6 bg-gray-50 rounded-b-lg hidden">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Game Asik: Uji Pengetahuanmu!</h3>
+                        <p class="text-gray-600 mb-6">Jawab 10 soal pilihan ganda berdasarkan rangkuman Auditori.</p>
+                        
+                        <div class="mb-6 p-4 bg-white rounded-lg shadow-sm">
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">Rangkuman Auditori (untuk kuis)</h4>
+                            <div class="prose max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap" id="gameAsikSummaryDisplay">Tidak ada rangkuman yang ditampilkan.</div>
+                            <button id="generateQuizBtn" class="mt-4 px-6 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition hidden">Buat Soal Kuis!</button>
+                        </div>
+
+                        <div id="quizLoadingSpinner" class="flex flex-col items-center justify-center p-8 text-center hidden">
+                            <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
+                            <h3 class="text-lg font-semibold text-gray-700">AI sedang membuat soal...</h3>
+                            <p class="text-gray-500">Mohon tunggu sebentar.</p>
+                        </div>
+
+                        <div id="quizContainer" class="space-y-6 text-left hidden">
+                            <!-- Quiz questions will be loaded here by JavaScript -->
+                        </div>
+
+                        <div id="quizResults" class="mt-8 text-center hidden">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Hasil Kuis Anda</h4>
+                            <p class="text-lg text-green-600" id="correctAnswersCount"></p>
+                            <p class="text-lg text-red-600" id="incorrectAnswersCount"></p>
+                            <button id="restartQuizBtn" class="mt-6 px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition">Main Lagi</button>
+                        </div>
+
+                        <button id="submitQuizBtn" class="w-full mt-8 px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition hidden">Selesai Mengerjakan</button>
+                    </div>
+
+                    <div id="kugapaiCitaMadiunContent" class="p-6 bg-gray-50 rounded-b-lg hidden">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Kugapai Cita Madiun</h3>
+                        <p class="text-gray-600 mb-6">Jelajahi informasi dari TEGAS OPTIMAL AI.</p>
+                        <div class="relative w-full overflow-hidden rounded-lg" style="padding-top: 56.25%;">
+                            <iframe src="https://wampimadiun.netlify.app" frameborder="0" allowfullscreen
+                                class="absolute top-0 left-0 w-full h-full border-0 rounded-lg"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center text-gray-500 text-xs italic mt-4">
+                    Copyright © 2025 Aplikasi Gaya Belajar AI<br/>By FUDAK WINDUKO
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div id="shopModal" class="hidden fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-50 z-50">
+        <div class="bg-white rounded-xl shadow-2xl transform transition-all duration-300 w-11/12 max-w-lg max-h-[90vh] flex flex-col"> <!-- Adjusted width, added max-h and flex-col -->
+            <div class="p-8 flex-grow overflow-y-auto"> <!-- Added flex-grow and overflow-y-auto -->
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Toko Avatar</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4" id="avatarShopContainer">
+                    <!-- Avatar items will be loaded here by JavaScript -->
+                </div>
+            </div>
+            <div class="p-4 bg-gray-100 flex justify-center gap-x-4"> <!-- Added padding, background, flex, justify-center, and gap-x-4 -->
+                <button id="closeShopModalBtn" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition duration-300">Tutup</button>
+                <button id="backFromShopBtn" class="px-6 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium rounded-lg transition duration-300">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="welcomePopup" class="hidden fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-50 z-50">
+        <div class="bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-300 w-full max-w-md">
+            <div class="p-8 text-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-r from-purple-500 to-indigo-600 mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Selamat datang, <span id="userNameDisplay" class="text-indigo-600">Nirmala</span>!</h2>
+                <p class="text-lg text-gray-600 mb-6 animate-pulse">Gaya belajar Anda akan segera dianalisis</p>
+                <button id="startButton" 
+                        class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition duration-300 transform hover:scale-105">
+                    Mulai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/games.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

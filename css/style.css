@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #84fab0 0%, #88c9f9 50%, #b684f9 100%); /* Warna-warni yang tajam */
+    min-height: 100vh;
+}
+
+.robot-icon {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    transition: transform 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.robot-icon:hover {
+    transform: translateY(-5px) scale(1.05);
+    animation-play-state: paused;
+}
+
+
+.input-field {
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.4);
+}
+
+.btn-login {
+    background: linear-gradient(45deg, #4f46e5, #818cf8);
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.5);
+    background: linear-gradient(45deg, #4338ca, #6366f1);
+}
+
+
+#welcomePopup {
+    backdrop-filter: blur(5px);
+}
+.login-section h1 {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+h2, h3 {
+    color: #0d47a1;
+}
+
+.filter-btns {
+    margin-bottom: 20px;
+}
+.filter-btns button {
+    margin: 5px;
+    padding: 10px 15px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.filter-btns button:hover {
+    background-color: #0d47a1;
+}
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.game-card {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.game-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.game-card a {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #1976d2;
+    text-decoration: none;
+}
+.game-card a:hover {
+    text-decoration: underline;
+}
+
+.user-info-header {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.user-info-pill {
+    background: linear-gradient(45deg, #1e3a8a, #3b82f6);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.user-info-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.logout-btn {
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+.dashboard-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+}
+
+.dashboard-section h1 {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.dashboard-form-grid {
+    background: rgba(238, 242, 255, 0.7);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(209, 213, 219, 0.5);
+}
+
+.dashboard-form-grid label {
+    color: #374151;
+    font-weight: 500;
+}
+
+.dashboard-form-grid input {
+    background-color: #fff;
+    border-color: #d1d5db;
+}
+
+.dashboard-form-grid input:focus {
+    --tw-ring-color: rgba(99, 102, 241, 0.5);
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px var(--tw-ring-color);
+}
