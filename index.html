@@ -96,6 +96,13 @@
                     <p class="text-gray-600">Siap untuk belajar apa hari ini? Isi detail di bawah ini dan biarkan AI membantu Anda.</p>
                     
                     <form id="dashboardForm" class="space-y-6 flex-grow">
+                        <div class="mb-4">
+                            <label for="aiProvider" class="text-sm font-medium text-gray-700">Pilih Otak AI</label>
+                            <select id="aiProvider" class="w-full px-4 py-3 mt-1 text-gray-700 bg-gray-100 border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:bg-white focus:outline-none transition">
+                                <option value="mistral">Mistral AI (Terbaru & Cepat)</option>
+                                <option value="gemini">Gemini AI (Alternatif)</option>
+                            </select>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 dashboard-form-grid">
                             <div>
                                 <label for="matpel" class="text-sm font-medium text-gray-700">Mata Pelajaran</label>

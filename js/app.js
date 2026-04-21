@@ -35,6 +35,12 @@ let ownedAvatars = [availableAvatars[0].id]; // User initially owns the default 
 let currentQuiz = [];
 let userAnswers = [];
 let auditorySummaryContent = ""; // Store auditory summary to use for quiz generation
+const GEMINI_API_KEY = 'AIzaSyCV47zkerWXYb_JZq8B9sOOTsKPe9rHX3A'; // Kunci API Gemini Global
+const GEMINI_MODEL = 'gemini-2.5-flash'; // Model stabil di tahun 2026
+const MISTRAL_API_KEY = 'IIXbpdTj54JALCu5ETTqBNsbupeyqtFt'; // Kunci API Mistral AI
+const MISTRAL_MODEL = 'mistral-large-latest'; // Model Mistral Utama
+
+
 
 // Function to update user info displays
 function updateUserInfoDisplays(username, kelas, sekolah) {
@@ -208,20 +214,36 @@ document.getElementById('dashboardForm').addEventListener('submit', async functi
     document.querySelector('.dashboard-wrapper').classList.add('hidden'); 
     resultsSection.classList.remove('hidden');
 
-    // Gemini API Integration for Auditory summary
+    // AI Selection
+    const aiProvider = document.getElementById('aiProvider').value;
+    
+    // Unified AI Call Logic
     try {
-        const API_KEY = 'AIzaSyCV47zkerWXYb_JZq8B9sOOTsKPe9rHX3A'; // Your Gemini API Key
-        const PROMPT = `Tolong buatkan rangkuman materi pelajaran untuk anak Sekolah Dasar (SD) kelas ${loggedInUserKelas}. Mata pelajarannya adalah '${matpel}', babnya tentang '${bab}', dan fokus pada sub-bab '${subBab}'. Jelaskan dengan bahasa yang sangat sederhana, ceria, dan mudah dipahami oleh anak SD. Gunakan contoh-contoh yang dekat dengan dunia anak-anak. Hindari istilah teknis yang sulit. Tulis sebagai teks biasa tanpa format khusus seperti markdown (tanpa tanda #, *, atau **).`;
-        
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
-            {
+        let response;
+        if (aiProvider === 'mistral') {
+            const MISTRAL_PROMPT = `Tolong buatkan rangkuman materi pelajaran untuk anak Sekolah Dasar (SD) kelas ${loggedInUserKelas}. Mata pelajarannya adalah '${matpel}', babnya tentang '${bab}', dan fokus pada sub-bab '${subBab}'. Jelaskan dengan bahasa yang sangat sederhana, ceria, dan mudah dipahami oleh anak SD. Gunakan contoh-contoh yang dekat dengan dunia anak-anak. Hindari istilah teknis yang sulit. Tulis sebagai teks biasa tanpa format khusus seperti markdown (tanpa tanda #, *, atau **).`;
+            
+            response = await fetch('https://api.mistral.ai/v1/chat/completions', {
                 method: 'POST',
                 headers: {
+                    'Authorization': `Bearer ${MISTRAL_API_KEY}`,
                     'Content-Type': 'application/json',
+                    'Accept': 'application/json'
                 },
-                body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: PROMPT }] }] }),
-            }
-        );
+                body: JSON.stringify({
+                    model: MISTRAL_MODEL,
+                    messages: [{ role: 'user', content: MISTRAL_PROMPT }]
+                })
+            });
+        } else {
+            const GEMINI_PROMPT = `Tolong buatkan rangkuman materi pelajaran untuk anak Sekolah Dasar (SD) kelas ${loggedInUserKelas}. Mata pelajarannya adalah '${matpel}', babnya tentang '${bab}', dan fokus pada sub-bab '${subBab}'. Jelaskan dengan bahasa yang sangat sederhana, ceria, dan mudah dipahami oleh anak SD. Gunakan contoh-contoh yang dekat dengan dunia anak-anak. Hindari istilah teknis yang sulit. Tulis sebagai teks biasa tanpa format khusus seperti markdown (tanpa tanda #, *, atau **).`;
+            
+            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: GEMINI_PROMPT }] }] })
+            });
+        }
 
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -230,24 +252,33 @@ document.getElementById('dashboardForm').addEventListener('submit', async functi
         const data = await response.json();
         let auditorySummary = "Maaf, AI tidak dapat menghasilkan rangkuman saat ini.";
 
-        if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
-            const rawText = data.candidates[0].content.parts[0].text;
-            // Clean up markdown remnants if any
-            auditorySummary = rawText
-                .replace(/^###\s?/gm, '')
-                .replace(/^##\s?/gm, '')
-                .replace(/^#\s?/gm, '')
-                .replace(/(\**|__)(.*?)\1/g, '$2')
-                .replace(/(\*)_(.*?)\1/g, '$2')
-                .replace(/^\s*[\*-\+]\s/gm, '')
-                .trim();
-            // NEW: Add score if AI search is successful
-            userScore += 100;
-            localStorage.setItem('userScore', userScore); // Save updated score
-            document.getElementById('userScoreDisplay').textContent = userScore; // Update score in dashboard
-            document.getElementById('userScoreDisplayResults').textContent = userScore; // Update score in results
+        if (aiProvider === 'mistral') {
+            if (data.choices && data.choices[0] && data.choices[0].message) {
+                auditorySummary = data.choices[0].message.content;
+            }
+        } else {
+            if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
+                auditorySummary = data.candidates[0].content.parts[0].text;
+            }
         }
-        auditorySummaryContent = auditorySummary; // Store the summary globally
+
+        // Clean up markdown remnants
+        auditorySummary = auditorySummary
+            .replace(/^###\s?/gm, '')
+            .replace(/^##\s?/gm, '')
+            .replace(/^#\s?/gm, '')
+            .replace(/(\**|__)(.*?)\1/g, '$2')
+            .replace(/(\*)_(.*?)\1/g, '$2')
+            .replace(/^\s*[\*-\+]\s/gm, '')
+            .trim();
+
+        // Add score if AI search is successful
+        userScore += 100;
+        localStorage.setItem('userScore', userScore);
+        document.getElementById('userScoreDisplay').textContent = userScore;
+        document.getElementById('userScoreDisplayResults').textContent = userScore;
+        
+        auditorySummaryContent = auditorySummary; 
 
         // Hide loading spinner
         document.getElementById('loadingSpinner').classList.add('hidden');
@@ -255,7 +286,7 @@ document.getElementById('dashboardForm').addEventListener('submit', async functi
         document.getElementById('auditorySummary').textContent = auditorySummary;
         // Update Game Asik summary display
         document.getElementById('gameAsikSummaryDisplay').textContent = auditorySummary;
-        document.getElementById('generateQuizBtn').classList.remove('hidden'); // Show generate quiz button
+        document.getElementById('generateQuizBtn').classList.remove('hidden'); 
 
         // Fetch and display YouTube videos
         const youtubeSearchQuery = `${loggedInUserKelas} SD ${matpel} ${bab} ${subBab}`;
@@ -265,14 +296,12 @@ document.getElementById('dashboardForm').addEventListener('submit', async functi
         document.getElementById('auditoryTab').click();
 
     } catch (error) {
-        console.error("Error fetching Gemini API:", error);
-        // Hide loading spinner
+        console.error("Error fetching AI:", error);
         document.getElementById('loadingSpinner').classList.add('hidden');
-        // Display error message
         document.getElementById('auditoryContent').classList.remove('hidden'); 
         document.getElementById('auditorySummary').innerHTML = `
             <h3 class="text-2xl font-bold text-gray-800 mb-4">Error</h3>
-            <p class="text-red-500">Terjadi kesalahan saat mengambil data dari AI. Silakan coba lagi nanti.</p>
+            <p class="text-red-500">Terjadi kesalahan saat mengambil data dari AI (${aiProvider.toUpperCase()}). Silakan coba lagi atau pilih AI lain.</p>
         `;
     }
 });
@@ -394,35 +423,55 @@ async function generateQuizFromAuditorySummary(summary) {
     document.getElementById('quizContainer').classList.add('hidden');
     document.getElementById('quizResults').classList.add('hidden');
     document.getElementById('submitQuizBtn').classList.add('hidden');
-    document.getElementById('generateQuizBtn').classList.add('hidden'); // Hide generate button during quiz generation
+    document.getElementById('generateQuizBtn').classList.add('hidden'); 
 
-
-    const API_KEY = 'AIzaSyBNhrhd-Xyeza5E0UZalStZq2JvFgzmoqg'; // Your Gemini API Key
+    const aiProvider = document.getElementById('aiProvider').value;
     const QUIZ_PROMPT = `Buat 10 soal pilihan ganda (multiple choice) berdasarkan rangkuman materi berikut:\n\n\"${summary}\"\n\nSetiap soal harus memiliki 4 pilihan jawaban (A, B, C, D) dan satu jawaban yang benar. Format output harus JSON seperti contoh berikut:\n\n\\\`\\\`\\\`json\n    {\\n      \\\"quiz\\\": [\\n        {\\n          \\\"question\\\": \\\"Apa itu fotosintesis?\\\",\\n          \\\"options\\\": {\\n            \\\"A\\\": \\\"Proses tumbuhan membuat makanan\\\",\\n            \\\"B\\\": \\\"Proses hewan bernapas\\\",\\\"C\\\": \\\"Proses manusia tidur\\\",\\n            \\\"D\\\": \\\"Proses air menguap\\\"\\n          },\\n          \\\"correctAnswer\\\": \\\"A\\\"\\n        },\n        {\\n          \\\"question\\\": \\\"Dimana fotosintesis terjadi?\\\",\\n          \\\"options\\\": {\\n            \\\"A\\\": \\\"Di dapur\\\",\\n            \\\"B\\\": \\\"Di daun\\\",\\n            \\\"C\\\": \\\"Di laut\\\",\\n            \\\"D\\\": \\\"Di awan\\\"\\n          },\\n          \\\"correctAnswer\\\": \\\"B\\\"\\n        }\\n        // ... (8 soal lainnya)\\n      ]\n    }\\n    \\\`\\\`\\\`\\n    Pastikan untuk hanya memberikan output JSON, tanpa teks atau penjelasan tambahan di luar blok JSON.`;
 
     try {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: QUIZ_PROMPT }] }] }),
-        });
+        let response;
+        if (aiProvider === 'mistral') {
+            response = await fetch('https://api.mistral.ai/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${MISTRAL_API_KEY}`,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: MISTRAL_MODEL,
+                    messages: [{ role: 'user', content: QUIZ_PROMPT }]
+                })
+            });
+        } else {
+            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: QUIZ_PROMPT }] }] })
+            });
+        }
 
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const data = await response.json();
-        const rawText = data.candidates[0].content.parts[0].text;
+        let rawText;
+        if (aiProvider === 'mistral') {
+            rawText = data.choices[0].message.content;
+        } else {
+            rawText = data.candidates[0].content.parts[0].text;
+        }
         
-        // Extract JSON string from the raw text (if Gemini wraps it in markdown)
+        // Extract JSON string from the raw text (if AI wraps it in markdown)
         const jsonMatch = rawText.match(/```json\n([\s\S]*?)\n```/);
         let quizData;
         if (jsonMatch && jsonMatch[1]) {
             quizData = JSON.parse(jsonMatch[1]);
         } else {
-            quizData = JSON.parse(rawText); // Assume it's pure JSON if no markdown
+            // Mistral might return plain text or a slightly different JSON block
+            const cleanJson = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+            quizData = JSON.parse(cleanJson);
         }
 
         if (quizData && quizData.quiz && quizData.quiz.length === 10) {
@@ -436,8 +485,8 @@ async function generateQuizFromAuditorySummary(summary) {
         }
 
     } catch (error) {
-        console.error("Error generating quiz from Gemini API:", error);
-        document.getElementById('quizLoadingSpinner').textContent = "Terjadi kesalahan saat membuat soal kuis. Silakan coba lagi nanti.";
+        console.error("Error generating quiz:", error);
+        document.getElementById('quizLoadingSpinner').textContent = `Terjadi kesalahan saat membuat soal kuis menggunakan ${aiProvider.toUpperCase()}. Silakan coba lagi nanti.`;
     }
 }
 
